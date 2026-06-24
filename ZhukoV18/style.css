@@ -1,0 +1,208 @@
+/* Общие стили и сброс отступов */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* Шапка магазина (Header) */
+.header {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #000000;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Название магазина */
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* Навигация (Черно-белые плашки) */
+.nav-tabs {
+    display: flex;
+    gap: 12px;
+}
+
+.tab {
+    text-decoration: none;
+    color: #ffffff;
+    background-color: #000000;
+    padding: 10px 24px;
+    border-radius: 0px;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid #ffffff;
+    transition: all 0.25s ease-in-out;
+    cursor: pointer;
+}
+
+/* Активное состояние вкладки (инверсия) */
+.tab.active, .tab:hover {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+/* Главный контент */
+.main-content {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.welcome-title {
+    font-size: 42px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.welcome-text {
+    font-size: 16px;
+    color: #666666;
+    margin-bottom: 60px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Сетка товаров с фиксацией размера карточек */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 280px));
+    justify-content: center; /* Центрирует карточки, когда их мало во вкладке */
+    gap: 30px;
+    text-align: left;
+}
+
+/* Карточка товара */
+.product-card {
+    background: #ffffff;
+    border: 2px solid #000000;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+    position: relative;
+    width: 100%;
+}
+
+/* Свойство для скрытия карточек */
+.product-card.hidden {
+    display: none !important;
+}
+
+.product-card:hover {
+    box-shadow: 6px 6px 0px #000000;
+    transform: translate(-4px, -4px);
+}
+
+/* Блок обертки для картинки */
+.product-image-wrap {
+    width: 100%;
+    height: 240px;
+    border: 2px solid #000000;
+    margin-bottom: 20px;
+    overflow: hidden;
+    background-color: #fcfcfc;
+}
+
+/* Настройка картинок товаров */
+.product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.4s ease;
+}
+
+/* При наведении на карточку картинка становится цветной */
+.product-card:hover .product-img {
+    filter: grayscale(0%);
+}
+
+/* Бейдж скидки (SALE) */
+.sale-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #000000;
+    color: #ffffff;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid #ffffff;
+    z-index: 10;
+}
+
+.product-title {
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+/* Блок с ценами */
+.price-block {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.product-price {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.old-price {
+    font-size: 14px;
+    color: #888888;
+    text-decoration: line-through;
+}
+
+/* Кнопка купить */
+.buy-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #000000;
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+    border: 2px solid #000000;
+    transition: all 0.2s ease;
+}
+
+.buy-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
